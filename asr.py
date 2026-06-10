@@ -32,7 +32,7 @@ def record_audio(duration: float = 5.0) -> np.ndarray:
     )
     sd.wait()
     audio = audio.flatten()
-    # 归一化到 [-1, 1]，Whisper 要求的范围
+    # normalize to [-1, 1], as required by Whisper
     max_val = np.abs(audio).max()
     if max_val > 0:
         audio = audio / max_val

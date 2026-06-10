@@ -77,7 +77,17 @@ def handle_question(params: dict) -> str:
     resp = llm.invoke(question)
     return resp.content
 
-
+@register("look_at_camera")
+def handle_vision(params: dict) -> str:
+    from vision import ask_about_image
+    question = (params.get("question")
+                or params.get("transcript")
+                or "What do you see? Be brief.")
+    try:
+        return ask_about_image(question)
+    except Exception as e:
+        return f"Camera Error：{e}"
+    
 @register("unknown")
 def handle_unknown(params: dict) -> str:
     return "Sorry, I didn't understand that. Could you rephrase?"

@@ -125,6 +125,6 @@ pytest tests/ -v
 
 - `conftest.py` in project root fixes `ModuleNotFoundError` in pytest by adding root to `sys.path`
 - Pydantic models block `patch("module.instance.method")` — patch the class method instead: `patch("langchain_openai.ChatOpenAI.invoke")`
-- Whisper hallucinations come from training data artifacts — "请不吝点赞订阅" and "Thanks for watching" are high-frequency subtitles in the training set
+- Whisper hallucinations come from training data artifacts — "Thanks for watching" are high-frequency subtitles in the training set
 - sounddevice defaults to pipewire which may not route to the physical mic — specify `device=` explicitly
 - LLaVA 7B misses small objects at low resolution; 13B is noticeably better

@@ -26,7 +26,7 @@ llm = ChatOpenAI(model="deepseek-chat", temperature=0)
 SYSTEM_PROMPT = """You are an intent parser for a voice assistant. 
 Given a user utterance and conversation history, extract:
 1. intent: one of [set_timer, search_web, write_note, read_note, 
-                   play_music, answer_question, unknown]
+                   play_music, answer_question, look_at_camera, unknown]
 2. slots: relevant parameters (e.g. duration, query, content)
 3. clarification_needed: true if the utterance is ambiguous
 4. clarification_question: if needed, what to ask the user
